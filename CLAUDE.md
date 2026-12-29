@@ -11,9 +11,10 @@ npm run build      # Production build (with Sentry source maps)
 npm run type-check # TypeScript type checking (tsc --noEmit)
 npm run lint       # ESLint with auto-fix
 npm run format     # Prettier formatting
+npm test           # Vitest, single run
 ```
 
-There are no automated tests in this project.
+Tests live next to the code as `*.test.ts` and fake only the network (`vitest.config.ts`, node environment).
 
 ## Environment Variables
 
