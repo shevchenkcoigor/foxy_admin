@@ -70,7 +70,9 @@ export const downloadMedia = async (
     }
 
     const arrayBuffer = await response.Body.transformToByteArray()
-    const blob = new Blob([new Uint8Array(arrayBuffer)], { type: response.ContentType })
+    const blob = new Blob([new Uint8Array(arrayBuffer)], {
+        type: response.ContentType,
+    })
     const filename = key.split('/').pop() ?? 'file'
     return new File([blob], filename, {
         type: getMimeType(getFileExtension(filename)),
