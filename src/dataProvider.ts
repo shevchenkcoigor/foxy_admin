@@ -36,8 +36,8 @@ export const dataProvider = {
         const { field, order } = params.sort
         const query = {
             ...fetchUtils.flattenObject(params.filter),
-            sort: field,
-            order,
+            order: field,
+            direction: order.toLowerCase(),
             page,
             limit: perPage,
         }

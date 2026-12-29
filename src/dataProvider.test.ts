@@ -47,12 +47,24 @@ describe('getList', () => {
         expect(url.origin + url.pathname).toBe('http://api.test/items')
         expect(Object.fromEntries(url.searchParams)).toEqual({
             q: 'fox',
-            sort: 'title',
-            order: 'ASC',
+            order: 'title',
+            direction: 'asc',
             page: '2',
             limit: '10',
         })
         expect(request.headers.get('Authorization')).toBe('Bearer token')
+    })
+
+    it('sends a descending sort as desc', async () => {
+        respond({ data: [], total: 0 })
+
+        await dataProvider.getList('items', {
+            ...params,
+            sort: { field: 'title', order: 'DESC' },
+        })
+
+        const url = new URL(sentRequests()[0].url)
+        expect(url.searchParams.get('direction')).toBe('desc')
     })
 
     it('logs out on 401', async () => {
