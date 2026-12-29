@@ -1,8 +1,8 @@
 import { ShippingProfileEditDetails } from './ShippingProfileEditDetails'
-import { Create, SimpleForm, EditProps } from 'react-admin'
+import { Create, SimpleForm } from 'react-admin'
 
-const ShippingProfileEdit = (props: EditProps) => (
-    <Create {...props}>
+const ShippingProfileEdit = () => (
+    <Create>
         <SimpleForm>
             <ShippingProfileEditDetails />
         </SimpleForm>

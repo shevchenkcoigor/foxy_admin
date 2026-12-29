@@ -31,7 +31,7 @@ VITE_APP_SENTRY=              # Sentry DSN (optional)
 
 ## Architecture
 
-This is a **React Admin** (`react-admin` v4) frontend for the Faithfishart e-commerce platform. It connects to a JSON Server-compatible REST API at `VITE_JSON_SERVER_URL`.
+This is a **React Admin** (`react-admin` v5) frontend for the Faithfishart e-commerce platform. It connects to a JSON Server-compatible REST API at `VITE_JSON_SERVER_URL`.
 
 ### Authentication
 

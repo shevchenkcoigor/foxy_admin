@@ -50,6 +50,10 @@ const Menu = ({ dense = false }: MenuProps) => {
                 width: open ? 200 : 50,
                 marginTop: 1,
                 marginBottom: 1,
+                // Menu labels stay whole instead of ending in an ellipsis.
+                '& .MuiMenuItem-root .MuiTypography-root': {
+                    overflow: 'visible',
+                },
                 transition: (theme) =>
                     theme.transitions.create('width', {
                         easing: theme.transitions.easing.sharp,

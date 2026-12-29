@@ -1,8 +1,8 @@
 import { FinancialDetailsEditDetails } from './FinancialDetailsEditDetails'
-import { Create, SimpleForm, EditProps } from 'react-admin'
+import { Create, SimpleForm } from 'react-admin'
 
-const FinancialDetailsCreate = (props: EditProps) => (
-    <Create {...props}>
+const FinancialDetailsCreate = () => (
+    <Create>
         <SimpleForm>
             <FinancialDetailsEditDetails />
         </SimpleForm>

@@ -4,7 +4,7 @@ import { Link, FieldProps, useRecordContext } from 'react-admin'
 import FullNameField from '../users/FullNameField'
 import { Customer } from '../types'
 
-const CustomerLinkField = (_: FieldProps<Customer>) => {
+const CustomerLinkField = (_: Partial<FieldProps<Customer>>) => {
     const record = useRecordContext<Customer>()
     if (!record) {
         return null

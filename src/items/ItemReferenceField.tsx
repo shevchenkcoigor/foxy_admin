@@ -10,7 +10,7 @@ const ItemReferenceField: React.FC = () => {
     return (
         <Grid>
             <Button
-                onClick={() => redirect(`/${basePath}/${record.item_id}`)}
+                onClick={() => redirect(`/${basePath}/${record?.item_id}`)}
                 variant="contained"
             >
                 View Item

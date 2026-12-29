@@ -5,7 +5,7 @@ import { FieldProps, useRecordContext } from 'react-admin'
 import AvatarField from '../visitors/AvatarField'
 import { User } from '../types'
 
-interface Props extends FieldProps<User> {
+interface Props extends Partial<FieldProps<User>> {
     size?: string
     sx?: SxProps
 }
