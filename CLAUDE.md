@@ -18,7 +18,9 @@ Tests live next to the code as `*.test.ts` and fake only the network (`vitest.co
 
 ## Environment Variables
 
-Required in `.env`:
+Vite reads one file for all worktrees, `~/.config/foxy_admin/.env` (`envDir` in `vite.config.ts`); a `.env` in the checkout is not read. To override a value for one run, set it in the shell: `VITE_JSON_SERVER_URL=http://localhost:8000 npm run dev`.
+
+Required there:
 ```
 VITE_JSON_SERVER_URL=         # Backend API base URL
 VITE_APP_GOOGLE_CLIENT_ID=    # Google OAuth client ID
