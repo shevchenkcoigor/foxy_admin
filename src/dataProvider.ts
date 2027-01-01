@@ -1,5 +1,5 @@
 import jsonServerProvider from 'ra-data-json-server'
-import { fetchUtils, GetListParams } from 'react-admin'
+import { fetchUtils, GetListParams, GetManyParams } from 'react-admin'
 
 const httpClient = async (url: string, options: fetchUtils.Options = {}) => {
     const customHeaders = (options.headers ||
@@ -46,8 +46,8 @@ export const dataProvider = {
         )
         return { data: json.data, total: json.total }
     },
-    getMany: async (resource: string, params: GetListParams) => {
-        const query = fetchUtils.flattenObject(params.filter)
+    getMany: async (resource: string, params: GetManyParams) => {
+        const query = { ids: params.ids.join(',') }
         const { json } = await httpClient(
             `${url(resource)}?${fetchUtils.queryParameters(query)}`,
         )
