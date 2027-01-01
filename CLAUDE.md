@@ -31,6 +31,25 @@ VITE_APP_SECRET_ACCESS_KEY=   # AWS secret key
 VITE_APP_SENTRY=              # Sentry DSN (optional)
 ```
 
+## Backend: foxy_server on WSL
+
+The API runs on the Windows + WSL2 machine (`ssh win-wsl`), not on the Mac, which cannot build it. Set
+`VITE_JSON_SERVER_URL=http://localhost:8080` and reach the server through an SSH tunnel.
+
+1. Check whether it is already up: `curl -sf 'http://localhost:8080/api/v1/item?limit=1'`. If it answers, use it and
+   do not start or stop anything.
+2. Otherwise start it in the background (`foxy-server` is the user's alias of this command for a terminal):
+
+   ```bash
+   ssh -tt -o ExitOnForwardFailure=yes -L 8080:localhost:8080 win-wsl projects/foxy_server/foxy_server/scripts/run-server.sh
+   ```
+
+   `-tt` is needed without a terminal: it makes the server stop when the `ssh` process is stopped.
+3. When done, stop only the process you started.
+
+It runs the debug build of the main clone on WSL as it is, which can be older than `dev`. Rebuilding or migrating
+changes the user's clone and database: ask first. Machine notes: `dev-playbook/machines/win-wsl`.
+
 ## Architecture
 
 This is a **React Admin** (`react-admin` v4) frontend for the Faithfishart e-commerce platform. It connects to a JSON Server-compatible REST API at `VITE_JSON_SERVER_URL`.
