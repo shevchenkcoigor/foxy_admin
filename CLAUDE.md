@@ -18,7 +18,9 @@ Tests live next to the code as `*.test.ts` and fake only the network (`vitest.co
 
 ## Environment Variables
 
-Required in `.env`:
+Vite reads one file for all worktrees, `~/.config/foxy_admin/.env` (`envDir` in `vite.config.ts`); a `.env` in the checkout is not read. To override a value for one run, set it in the shell: `VITE_JSON_SERVER_URL=http://localhost:8000 npm run dev`.
+
+Required there:
 ```
 VITE_JSON_SERVER_URL=         # Backend API base URL
 VITE_APP_GOOGLE_CLIENT_ID=    # Google OAuth client ID
@@ -28,6 +30,25 @@ VITE_APP_ACCESS_KEY_ID=       # AWS access key
 VITE_APP_SECRET_ACCESS_KEY=   # AWS secret key
 VITE_APP_SENTRY=              # Sentry DSN (optional)
 ```
+
+## Backend: foxy_server on WSL
+
+The API runs on the Windows + WSL2 machine (`ssh win-wsl`), not on the Mac, which cannot build it. Set
+`VITE_JSON_SERVER_URL=http://localhost:8080` and reach the server through an SSH tunnel.
+
+1. Check whether it is already up: `curl -sf 'http://localhost:8080/api/v1/item?limit=1'`. If it answers, use it and
+   do not start or stop anything.
+2. Otherwise start it in the background (`foxy-server` is the user's alias of this command for a terminal):
+
+   ```bash
+   ssh -tt -o ExitOnForwardFailure=yes -L 8080:localhost:8080 win-wsl projects/foxy_server/foxy_server/scripts/run-server.sh
+   ```
+
+   `-tt` is needed without a terminal: it makes the server stop when the `ssh` process is stopped.
+3. When done, stop only the process you started.
+
+It runs the debug build of the main clone on WSL as it is, which can be older than `dev`. Rebuilding or migrating
+changes the user's clone and database: ask first. Machine notes: `dev-playbook/machines/win-wsl`.
 
 ## Architecture
 
