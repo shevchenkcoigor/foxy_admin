@@ -88,8 +88,19 @@ describe('getList', () => {
 })
 
 describe('getMany', () => {
-    // The requested ids are not sent yet: see issue #52.
-    const params = { filter: {} } as Parameters<typeof dataProvider.getMany>[1]
+    const params = { ids: [1, 2] }
+
+    it('sends every requested id, comma-separated', async () => {
+        respond({ data: [{ id: 1 }, { id: 31 }], total: 2 })
+
+        await dataProvider.getMany('users', { ids: [1, 31] })
+
+        const [request] = sentRequests()
+        const url = new URL(request.url)
+        expect(url.origin + url.pathname).toBe('http://api.test/users')
+        expect(Object.fromEntries(url.searchParams)).toEqual({ ids: '1,31' })
+        expect(request.headers.get('Authorization')).toBe('Bearer token')
+    })
 
     it('returns the records', async () => {
         respond({ data: [{ id: 1 }] })
