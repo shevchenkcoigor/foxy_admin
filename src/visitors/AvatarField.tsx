@@ -2,7 +2,7 @@ import { Avatar, SxProps } from '@mui/material'
 import { FieldProps, useRecordContext } from 'react-admin'
 import { User } from '../types'
 
-interface Props extends FieldProps<User> {
+interface Props extends Partial<FieldProps<User>> {
     sx?: SxProps
     size?: string
 }

@@ -46,7 +46,7 @@ const EventList = () => {
         {
             pagination: { page: 1, perPage: 100 },
             sort: { field: 'date', order: 'DESC' },
-            filter: { user_id: record.id },
+            filter: { user_id: record?.id },
         },
     )
     const { data: reviews, total: totalReviews } = useGetList<ReviewRecord>(
@@ -54,7 +54,7 @@ const EventList = () => {
         {
             pagination: { page: 1, perPage: 100 },
             sort: { field: 'date', order: 'DESC' },
-            filter: { user_id: record.id },
+            filter: { user_id: record?.id },
         },
     )
     const events = mixOrdersAndReviews(orders, reviews)
@@ -98,7 +98,7 @@ const EventList = () => {
                                                     user_id: true,
                                                 },
                                             )}&filter=${JSON.stringify({
-                                                user_id: record.id,
+                                                user_id: record?.id,
                                                 status: 'Delivered',
                                             })}`,
                                         }}
@@ -138,7 +138,7 @@ const EventList = () => {
                                                     user_id: true,
                                                 },
                                             )}&filter=${JSON.stringify({
-                                                user_id: record.id,
+                                                user_id: record?.id,
                                             })}`,
                                         }}
                                     >

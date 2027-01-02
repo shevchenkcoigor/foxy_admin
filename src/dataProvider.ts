@@ -32,8 +32,8 @@ const dataProviderBase = jsonServerProvider(
 export const dataProvider = {
     ...dataProviderBase,
     getList: async (resource: string, params: GetListParams) => {
-        const { page, perPage } = params.pagination
-        const { field, order } = params.sort
+        const { page, perPage } = params.pagination ?? { page: 1, perPage: 10 }
+        const { field, order } = params.sort ?? { field: 'id', order: 'ASC' }
         const query = {
             ...fetchUtils.flattenObject(params.filter),
             order: field,

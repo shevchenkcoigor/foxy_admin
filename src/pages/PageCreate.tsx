@@ -1,8 +1,8 @@
 import { PageEditDetails } from './PageEditDetails'
-import { Create, SimpleForm, EditProps } from 'react-admin'
+import { Create, SimpleForm } from 'react-admin'
 
-const PageEdit = (props: EditProps) => (
-    <Create {...props}>
+const PageEdit = () => (
+    <Create>
         <SimpleForm>
             <PageEditDetails />
         </SimpleForm>

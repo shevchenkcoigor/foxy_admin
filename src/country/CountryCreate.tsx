@@ -1,8 +1,8 @@
 import { CountryEditDetails } from './CountryEditDetails'
-import { Create, SimpleForm, EditProps } from 'react-admin'
+import { Create, SimpleForm } from 'react-admin'
 
-const CountryEdit = (props: EditProps) => (
-    <Create {...props}>
+const CountryEdit = () => (
+    <Create>
         <SimpleForm>
             <CountryEditDetails />
         </SimpleForm>

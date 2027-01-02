@@ -17,6 +17,18 @@ export default defineConfig({
     // One .env for all worktrees. A .env in the checkout is not read.
     envDir: join(homedir(), '.config', 'foxy_admin'),
 
+    resolve: {
+        alias: [
+            // The root icon files of MUI 5 are CommonJS. Vite 8 hands their
+            // module object to react-admin's ESM build instead of the
+            // component, so point the imports at the ESM copies.
+            {
+                find: /^@mui\/icons-material\/(?!esm\/)(.+)$/,
+                replacement: '@mui/icons-material/esm/$1',
+            },
+        ],
+    },
+
     server: {
         host: true,
         port: 5176,

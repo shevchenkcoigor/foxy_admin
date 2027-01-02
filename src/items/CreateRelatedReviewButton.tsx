@@ -6,7 +6,7 @@ const CreateRelatedReviewButton = () => {
     return (
         <CreateButton
             resource="reviews"
-            state={{ record: { product_id: record.id } }}
+            state={{ record: { product_id: record?.id } }}
         />
     )
 }

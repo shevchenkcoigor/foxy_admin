@@ -141,7 +141,7 @@ const OrderForm = () => {
                                 <Typography variant="h6" gutterBottom>
                                     {translate('resources.sales.section.user')}
                                 </Typography>
-                                <UserDetails record={record.user} />
+                                {record && <UserDetails record={record.user} />}
                                 <Spacer />
 
                                 <Typography variant="h6" gutterBottom>
@@ -149,7 +149,9 @@ const OrderForm = () => {
                                         'resources.sales.section.shipping_address',
                                     )}
                                 </Typography>
-                                <UserAddress record={record.address} />
+                                {record && (
+                                    <UserAddress record={record.address} />
+                                )}
                             </Grid>
                         </Grid>
                         <Spacer />
